@@ -50,3 +50,7 @@ python3 -m http.server 4173
 ## Hudi 增量更新演练（2026-12-23）
 
 新增 COW、MOR 与 Compaction 三个专题：用同一组虚构图书库存 5 → 8 → 6，展示索引定位、基础文件重写、日志提交、Snapshot / Read Optimized 差异及计划范围外的新写入。三张流程图采用内联 SVG，结果对照表与完整说明均可离线阅读。
+
+## Hudi 索引定位专题（2026-12-23）
+
+新增 `#hudi-index-routing` 总览与 Bloom、Bucket、Record Index 三种机制，配三张新流程图。通过虚构图书库存演示 Bloom 假阳性的精确核对、SIMPLE Bucket 的真实公式演算、Record Index 的元数据分片与位置维护；说明全局/非全局范围、固定桶数和一致性哈希的取舍。资料依据 Apache Hudi 1.0.2 文档及该版本公开源码，不含任何组织专属实现或数据。

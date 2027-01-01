@@ -58,3 +58,7 @@ python3 -m http.server 4173
 ## Hudi Native Record 与 Avro（2026-12-23）
 
 新增 `#hudi-native-avro`、`#hudi-avro-encoding` 和 `#hudi-native-write-path`。区分内存表示、序列化协议和文件格式，用虚构图书库存演算 7 字节 Avro datum，并配 Flink 新旧写入路径图。分别标明 Hudi 1.0.2 的 Spark 实现和 Hudi 1.1 的 Flink 优化；Avro 1.12.0 规范与 Flink release-1.20 API 仅作参考，不代表运行依赖组合。全部依据公开资料，无真实生产配置或性能实测结论。
+
+## Hudi Timeline 通俗解释（2027-01-01）
+
+新增 `#hudi-timeline`：把 Timeline 解释成表的操作账本，保留虚构库存 10 → 7 的例子、四阶段结果表和流程图。区分文件写出、提交完成与快照可见性，解释提交前失败的残留文件为何不生效；明确 COW、单写者与新发起快照查询的范围。依据 Apache Hudi 1.0.2 官方资料独立编写，不涉及真实业务或部署信息。Hudi 现有 15 个专题、8 张流程图。

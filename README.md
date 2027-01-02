@@ -66,3 +66,9 @@ python3 -m http.server 4173
 ## Hudi 提交前宕机、恢复与回滚（2027-01-01）
 
 新增 `#hudi-recovery` 与 `#hudi-flink-recovery`，配两张流程图：库存 10 → 7 的失败写清理与重放，以及 Flink checkpoint 已保存写入结果时的原提交续办。区分成功响应丢失、未完成提交、marker/listing 回滚、心跳筛选、回滚重试和业务幂等。依据 Apache Hudi release-1.0.2 官方文档与源码，无公司配置和故障现场数据；未声称进行集群故障注入。Hudi 现有 17 个专题、10 张流程图。
+
+## Hudi 并发控制：OCC、NBCC 与版本边界（2027-01-02）
+
+新增 `#hudi-concurrency`、`#hudi-nbcc`、`#hudi-concurrency-versions`，配两张可离线查看的流程图。虚构图书库存演示两个任务从 10 分别准备 7 / 8 时的 OCC 文件组冲突，以及 NBCC 按业务版本 11 / 12 合并为 8；明确不会自动把两笔扣减算成 5。
+
+以用户提供的 [Apache Hudi 并发控制文档](https://hudi.apache.org/docs/concurrency_control/) 为主来源，分别说明 release-1.0.2 的 MOR＋Simple Bucket 与 BULK_INSERT 约束、当前页面标示 1.2.1 的索引范围、Clustering 限制，以及 Spark/Flink 入口和失败写清理边界。所有内容独立依据公开资料撰写，无真实组织信息，未声称进行并发或故障注入实测。Hudi 现有 20 个专题、12 张流程图。
